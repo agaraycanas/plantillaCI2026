@@ -19,7 +19,7 @@ class _Bean extends CI_Controller
             $this->_Bean_model->c($nombre);
             header('Location:' . base_url() . '_bean/r');
         } catch (Exception $e) {
-            header('Location:' . base_url() . '_bean/error?mensaje=' . $e->getMessage());
+            prg($e->getMessage(), '_bean/c');
         }
     }
 
@@ -30,10 +30,5 @@ class _Bean extends CI_Controller
         frame($this, '_bean/r', $data);
     }
 
-    function error()
-    {
-        $data['mensaje'] = isset($_GET['mensaje']) ? $_GET['mensaje'] : 'Ha ocuurrido un error';
-        frame($this, '_templates/error', $data);
-    }
 }
 ?>
