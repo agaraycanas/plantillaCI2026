@@ -30,5 +30,17 @@ class _Bean extends CI_Controller
         frame($this, '_bean/r', $data);
     }
 
+    function dPost()
+    {
+        $id = isset($_POST['id']) ? $_POST['id'] : null;
+        $this->load->model('_Bean_model');
+        try {
+            $this->_Bean_model->d($id);
+            header('Location:' . base_url() . '_bean/r');
+        } catch (Exception $e) {
+            prg($e->getMessage(), '_bean/r');
+        }
+    }
+
 }
 ?>
