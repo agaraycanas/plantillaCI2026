@@ -1,5 +1,5 @@
 <div class="container">
-    <button onclick="window.location.href='<?= base_url() . '_bean/c' ?>'">
+    <button onclick="window.location.href='<?= base_url() . '_bean/c' ?>'" autofocus="autofocus">
         Crear
     </button>
     <h1>Lista de _bean</h1>
